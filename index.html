@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi IA</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#111;color:#fff}
+#chat{height:80vh;overflow:auto;padding:16px}
+.msg{max-width:80%;padding:10px 14px;margin:8px 0;border-radius:16px}
+.yo{background:#2563eb;margin-left:auto}
+.ia{background:#333}
+#barra{display:flex;gap:8px;padding:12px}
+input{flex:1;padding:12px;border-radius:12px;border:0}
+button{padding:12px 18px;border-radius:12px;border:0;background:#2563eb;color:#fff}
+</style>
+</head>
+<body>
+<div id="chat"><div class="msg ia">Hola, soy tu IA. Pregúntame algo.</div></div>
+<div id="barra">
+<input id="texto" placeholder="Escribe aquí...">
+<button onclick="enviar()">Enviar</button>
+</div>
+<script>
+function agregar(texto,clase){
+  const d=document.createElement("div");
+  d.className="msg "+clase;
+  d.textContent=texto;
+  document.getElementById("chat").appendChild(d);
+}
+function responder(p){
+  p=p.toLowerCase();
+  if(p.includes("hola")) return "¡Hola! ¿En qué te ayudo?";
+  if(p.includes("tu nombre")) return "Me llamo Mi IA, tú me creaste.";
+  if(p.includes("gracias")) return "De nada.";
+  if(p.includes("adios")||p.includes("adiós")) return "¡Hasta luego!";
+  return "Todavía estoy aprendiendo, pero pronto responderé como una IA de verdad.";
+}
+function enviar(){
+  const i=document.getElementById("texto");
+  if(!i.value.trim()) return;
+  agregar(i.value,"yo");
+  agregar(responder(i.value),"ia");
+  i.value="";
+}
+</script>
+</body>
+</html>
